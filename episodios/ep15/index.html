@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050914">
+  <meta name="description" content="Fontes do Episódio 15 do RADAR CYBERSEC. Curadoria de 24 a 30 de novembro de 2026.">
+  <title>Episódio 15 — Fontes | RADAR CYBERSEC</title>
+  <style>
+    :root { color-scheme:dark; --bg:#050914; --panel:#09152a; --panel2:#0b1c37; --line:rgba(80,190,255,.22); --line-strong:rgba(84,241,255,.48); --text:#e8f4ff; --muted:#91a9bf; --blue:#21b8ff; --cyan:#54f1ff; --violet:#8878ff; --max:1060px; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; min-height:100vh; color:var(--text); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:radial-gradient(circle at 80% 0,rgba(33,184,255,.15),transparent 30rem),radial-gradient(circle at 0 60%,rgba(136,120,255,.09),transparent 34rem),var(--bg); }
+    body::before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.15; background-image:linear-gradient(rgba(84,241,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(84,241,255,.07) 1px,transparent 1px); background-size:42px 42px; mask-image:linear-gradient(to bottom,black,transparent 75%); }
+    a { color:inherit; }
+    a:focus-visible { outline:2px solid var(--cyan); outline-offset:4px; }
+    .wrap { width:min(calc(100% - 40px),var(--max)); margin-inline:auto; }
+    .nav { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:20px; border-bottom:1px solid var(--line); }
+    .brand { display:inline-flex; align-items:center; gap:11px; text-decoration:none; font-weight:850; letter-spacing:.08em; }
+    .brand-mark { width:32px; height:32px; border:1px solid var(--cyan); border-radius:50%; position:relative; box-shadow:0 0 22px rgba(84,241,255,.25); }
+    .brand-mark::before { content:""; position:absolute; inset:7px; border:1px solid rgba(84,241,255,.5); border-radius:50%; }
+    .nav-actions { display:flex; align-items:center; gap:18px; }
+    .back { color:var(--muted); text-decoration:none; font-size:.92rem; }
+    .back:hover,.back:focus-visible { color:var(--cyan); }
+    .hero { padding:88px 0 66px; border-bottom:1px solid var(--line); }
+    .kicker { display:inline-flex; align-items:center; gap:10px; color:var(--cyan); font-size:.78rem; font-weight:850; letter-spacing:.15em; text-transform:uppercase; }
+    .kicker::before { content:""; width:28px; height:1px; background:currentColor; box-shadow:0 0 8px currentColor; }
+    h1 { max-width:920px; margin:18px 0 22px; font-size:clamp(2.7rem,7vw,5.7rem); line-height:.98; letter-spacing:-.06em; }
+    .intro { max-width:820px; margin:0; color:#aec4d7; font-size:clamp(1.04rem,2vw,1.2rem); line-height:1.74; }
+    .hero-meta { display:flex; flex-wrap:wrap; gap:9px; margin-top:28px; }
+    .chip { padding:7px 11px; border:1px solid var(--line); border-radius:999px; color:#b3cde0; background:rgba(33,184,255,.05); font-size:.79rem; }
+    .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); max-width:690px; margin-top:30px; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:rgba(7,17,34,.62); }
+    .stat { padding:16px 18px; border-right:1px solid var(--line); }
+    .stat:last-child { border-right:0; }
+    .stat strong { display:block; color:var(--cyan); font-size:1.35rem; line-height:1; }
+    .stat span { display:block; margin-top:6px; color:var(--muted); font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; }
+    .layout { display:grid; grid-template-columns:230px minmax(0,1fr); gap:54px; padding:70px 0 92px; }
+    .toc { position:sticky; top:24px; align-self:start; padding:19px; border:1px solid var(--line); border-radius:14px; background:rgba(7,17,34,.82); backdrop-filter:blur(10px); }
+    .toc b { display:block; margin-bottom:11px; color:var(--cyan); font-size:.74rem; letter-spacing:.13em; text-transform:uppercase; }
+    .toc a { display:flex; justify-content:space-between; gap:10px; padding:9px 0; color:var(--muted); text-decoration:none; font-size:.9rem; border-bottom:1px solid rgba(80,190,255,.1); }
+    .toc a:last-child { border-bottom:0; }
+    .toc a:hover,.toc a:focus-visible { color:var(--cyan); }
+    .toc small { color:#66839a; font-size:.75rem; }
+    .content section { scroll-margin-top:24px; margin-bottom:54px; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:18px; margin-bottom:16px; }
+    h2 { margin:0; font-size:clamp(1.6rem,3vw,2.3rem); letter-spacing:-.035em; }
+    .count { flex:0 0 auto; color:var(--cyan); font-size:.72rem; font-weight:800; letter-spacing:.11em; text-transform:uppercase; }
+    .section-note { margin:0 0 20px; color:var(--muted); line-height:1.62; }
+    .source-list { display:grid; gap:12px; }
+    .source { position:relative; display:grid; grid-template-columns:46px 1fr auto; gap:16px; align-items:center; padding:19px; border:1px solid var(--line); border-radius:14px; text-decoration:none; background:linear-gradient(135deg,rgba(11,28,55,.9),rgba(7,16,32,.75)); transition:transform .18s ease,border-color .18s ease,background .18s ease; }
+    .source:hover,.source:focus-visible { transform:translateY(-2px); border-color:var(--line-strong); background:linear-gradient(135deg,rgba(13,38,71,.96),rgba(7,19,38,.9)); outline:none; }
+    .source-num { display:grid; place-items:center; width:42px; height:42px; border:1px solid rgba(84,241,255,.26); border-radius:11px; color:var(--cyan); font-size:.78rem; font-weight:850; background:rgba(33,184,255,.06); }
+    .source strong { display:block; margin-bottom:5px; line-height:1.35; }
+    .source small { color:var(--muted); line-height:1.45; }
+    .arrow { color:var(--cyan); font-size:1.2rem; }
+    .notice { padding:20px; border-left:3px solid var(--cyan); border-radius:0 12px 12px 0; background:rgba(33,184,255,.07); color:#b6cadb; line-height:1.65; }
+    .notice strong { color:var(--text); }
+    .tags { display:flex; flex-wrap:wrap; gap:9px; }
+    .tag { padding:7px 11px; border:1px solid var(--line); border-radius:8px; color:#a9c5d9; background:rgba(84,241,255,.035); font-size:.8rem; }
+    .episode-nav { display:flex; justify-content:space-between; gap:16px; margin-top:34px; }
+    .episode-nav a { padding:12px 15px; border:1px solid var(--line); border-radius:10px; color:#b6ccdc; text-decoration:none; background:rgba(9,21,42,.7); }
+    .episode-nav a:hover,.episode-nav a:focus-visible { color:var(--cyan); border-color:var(--line-strong); }
+    footer { padding:32px 0 44px; border-top:1px solid var(--line); color:var(--muted); }
+    .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.source{transition:none}}
+    @media(max-width:780px){.layout{grid-template-columns:1fr;gap:30px}.toc{position:static;display:grid;grid-template-columns:repeat(2,1fr);gap:0 18px}.toc b{grid-column:1/-1}.hero{padding:65px 0 50px}.source{grid-template-columns:42px 1fr}.arrow{display:none}.nav-actions a:first-child{display:none}}
+    @media(max-width:520px){.wrap{width:min(calc(100% - 28px),var(--max))}.brand{font-size:.84rem}.back{font-size:.82rem}.hero{padding-top:52px}.layout{padding-top:48px}.toc{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border-bottom:0}.source{padding:16px;gap:12px}.source small{font-size:.76rem}.section-head{display:block}.count{display:block;margin-top:8px}.episode-nav{flex-direction:column}.footer-inner{display:block}}
+  </style>
+</head>
+<body>
+<header class="wrap nav">
+  <a class="brand" href="../../" aria-label="RADAR CYBERSEC — início">
+    <span class="brand-mark" aria-hidden="true"></span>RADAR CYBERSEC
+  </a>
+  <div class="nav-actions">
+    <a class="back" href="../ep14/">← Episódio 14</a>
+    <a class="back" href="../../">Voltar à home</a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="kicker">Episódio 15 · Fontes</div>
+      <h1>Apagões, fibra cortada e colapso na nuvem</h1>
+      <p class="intro">Referências do relatório semanal de <strong>24 a 30 de novembro de 2026</strong>. Energia, conectividade, identidade e administração Cloud entram na análise da continuidade de serviços críticos.</p>
+      <div class="hero-meta">
+        <span class="chip">Brasil</span><span class="chip">Continuidade</span><span class="chip">Cloud</span><span class="chip">Supply chain</span><span class="chip">IA</span>
+      </div>
+      <div class="stats" aria-label="Resumo da curadoria">
+        <div class="stat"><strong>30</strong><span>referências do relatório</span></div>
+        <div class="stat"><strong>5 eixos</strong><span>curadoria consolidada</span></div>
+        <div class="stat"><strong>7 dias</strong><span>24–30 de novembro</span></div>
+      </div>
+      <div class="episode-nav">
+        <a href="https://open.spotify.com/show/3WSlHMgby0l0RoaxMZhR7s" target="_blank" rel="noopener noreferrer">Programa no Spotify ↗</a>
+        <a href="https://whatsapp.com/channel/0029Vb8OzVZG3R3pOEjoi741" target="_blank" rel="noopener noreferrer">Notícias diárias no WhatsApp ↗</a>
+      </div>
+    </div>
+  </section>
+  <div class="wrap layout">
+    <aside class="toc" aria-label="Índice das fontes">
+      <b>Neste radar</b>
+      <a href="#brasil"><span>Brasil, infraestrutura e continuidade</span><small>9</small></a>
+      <a href="#cloud"><span>Microsoft 365 e operação Cloud</span><small>3</small></a>
+      <a href="#cyber"><span>Cybersecurity, vulnerabilidades e supply chain</span><small>12</small></a>
+      <a href="#ia"><span>IA, agentes e resposta a incidentes</span><small>3</small></a>
+      <a href="#mercado"><span>Mercado, soberania e datacenters</span><small>3</small></a>
+      <a href="#nota"><span>Nota editorial</span></a>
+    </aside>
+    <div class="content">
+    <section id="brasil">
+      <div class="section-head">
+        <h2>Brasil, infraestrutura e continuidade</h2>
+        <span class="count">9 fontes</span>
+      </div>
+      <p class="section-note">Porto de Santos, fibras em São Paulo, conectividade pública, datacenters e proteção de informação.</p>
+      <div class="source-list">
+        <a class="source" href="https://www.portodesantos.com.br/2026/11/30/retomada-dos-sistemas-da-aps-dados-ainda-indisponiveis-30-11-2026-10h00/" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">01</span>
+          <span>
+            <strong>Autoridade Portuária de Santos. Retomada dos sistemas da APS: dados ainda indisponíveis – 30/11/2026.</strong>
+            <small>www.portodesantos.com.br</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://c-level.folha.uol.com.br/negocios/2026/11/porto-de-santos-restabeleceu-apenas-40-dos-sistemas-apos-ataque-hacker-e-tenta-entender-o-que-aconteceu.shtml" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">02</span>
+          <span>
+            <strong>Folha de S.Paulo — C-Level. Porto de Santos restabeleceu apenas 40% dos sistemas após ataque hacker.</strong>
+            <small>c-level.folha.uol.com.br</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://www.portodesantos.com.br/2026/11/17/aps-reune-terminais-do-porto-de-santos-para-falar-sobre-incidente-cibernetico/" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">03</span>
+          <span>
+            <strong>Autoridade Portuária de Santos. APS reúne terminais para falar sobre incidente cibernético – 17/11/2026.</strong>
+            <small>www.portodesantos.com.br</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://www.prodesp.sp.gov.br/rompimento-de-cabos-de-fibra-optica-causa-instabilidade-em-servicos-estaduais" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">04</span>
+          <span>
+            <strong>Prodesp. Rompimento de cabos de fibra óptica causa instabilidade em serviços estaduais – 27/11/2026.</strong>
+            <small>www.prodesp.sp.gov.br</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://cnetmobile.estaleiro.serpro.gov.br/comprasnet-web/public/compras/acompanhamento-compra?compra=03000105000012027" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">05</span>
+          <span>
+            <strong>Compras.gov.br / TCU. Pregão Eletrônico nº 1/2027 — conectividade para nuvens públicas.</strong>
+            <small>cnetmobile.estaleiro.serpro.gov.br</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://c-level.folha.uol.com.br/ia/2026/11/serpro-vai-construir-dois-data-centers-a-r-3-bi-para-processar-informacoes-da-reforma-tributaria-diz-presidente.shtml" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">06</span>
+          <span>
+            <strong>Folha de S.Paulo — C-Level. Serpro vai construir dois data centers a R$ 3 bi.</strong>
+            <small>c-level.folha.uol.com.br</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://www.serpro.gov.br/menu/noticias/noticias-2026/serpro-recebe-premio-na-china" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">07</span>
+          <span>
+            <strong>Serpro. Plataforma da Reforma Tributária do Consumo e infraestrutura.</strong>
+            <small>www.serpro.gov.br</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://www.gov.br/gsi/pt-br/centrais-de-conteudo/noticias/2026/brasil-e-chipre-assinam-acordo-sobre-troca-e-protecao-mutua-de-informacao-classificada" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">26</span>
+          <span>
+            <strong>Gabinete de Segurança Institucional. Brasil e Chipre assinam acordo para proteção de informação classificada – 26/11/2026.</strong>
+            <small>www.gov.br</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://www.gov.br/mj/pt-br/assuntos/noticias/com-apoio-do-mjsp-operacao-mira-organizacao-criminosa-suspeita-de-desviar-r-875-5-mil-de-prefeitura-em-ms" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">30</span>
+          <span>
+            <strong>Ministério da Justiça e Segurança Pública. Operação Tela Preta – 25/11/2026.</strong>
+            <small>www.gov.br</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+    <section id="cloud">
+      <div class="section-head">
+        <h2>Microsoft 365 e operação Cloud</h2>
+        <span class="count">3 fontes</span>
+      </div>
+      <p class="section-note">Code Red, revisão do incidente e respostas inconsistentes na API Workers.</p>
+      <div class="source-list">
+        <a class="source" href="https://www.reuters.com/business/microsoft-declares-code-red-after-historic-outage-internal-memos-show-2026-11-24/" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">08</span>
+          <span>
+            <strong>Reuters. Microsoft declares 'Code Red' after historic outage – 24/11/2026.</strong>
+            <small>www.reuters.com</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://ismg-cdn.nyc3.cdn.digitaloceanspaces.com/asset_files/external/microsoft-report.pdf" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">09</span>
+          <span>
+            <strong>Microsoft. Preliminary/Final Incident Review — EX1550543 e MO1550821.</strong>
+            <small>ismg-cdn.nyc3.cdn.digitaloceanspaces.com</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://www.cloudflarestatus.com/incidents/00dp7cliyqqt" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">10</span>
+          <span>
+            <strong>Cloudflare Status. Workers API — Delayed or Inconsistent Responses.</strong>
+            <small>www.cloudflarestatus.com</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+    <section id="cyber">
+      <div class="section-head">
+        <h2>Cybersecurity, vulnerabilidades e supply chain</h2>
+        <span class="count">12 fontes</span>
+      </div>
+      <p class="section-note">Chrome, SonicOS, AWS, Cloud One, instaladores oficiais e incidentes em serviços concentradores.</p>
+      <div class="source-list">
+        <a class="source" href="https://www.gov.br/gsi/pt-br/assuntos/ctir/alertas/2026/alerta-110-2026" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">11</span>
+          <span>
+            <strong>CTIR Gov. Alerta 110/2026 — Chrome e derivados Chromium.</strong>
+            <small>www.gov.br</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_018223192.html" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">12</span>
+          <span>
+            <strong>Google Chrome Releases. Stable Channel Update for Desktop.</strong>
+            <small>chromereleases.googleblog.com</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://www.gov.br/gsi/pt-br/assuntos/ctir/alertas/2026/alerta-109-2026" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">13</span>
+          <span>
+            <strong>CTIR Gov. Alerta 109/2026 — SonicWall SonicOS.</strong>
+            <small>www.gov.br</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0014" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">14</span>
+          <span>
+            <strong>SonicWall PSIRT. SNWLID-2026-0014 — SSLVPN Authentication Enforcement.</strong>
+            <small>psirt.global.sonicwall.com</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://aws.amazon.com/security/security-bulletins/2026-197-aws/" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">15</span>
+          <span>
+            <strong>Amazon Web Services. CVE-2026-134069 — Amazon SSM Agent.</strong>
+            <small>aws.amazon.com</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://aws.amazon.com/security/security-bulletins/2026-196-aws/" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">16</span>
+          <span>
+            <strong>Amazon Web Services. CVE-2026-134056 — AWS-LC.</strong>
+            <small>aws.amazon.com</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://www.reuters.com/world/hackers-breach-us-air-force-flagship-cloud-one-computing-platform-2026-11-27/" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">17</span>
+          <span>
+            <strong>Reuters. Hackers breach US Air Force flagship Cloud One platform – 27/11/2026.</strong>
+            <small>www.reuters.com</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://asec.ahnlab.com/en/96827/" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">18</span>
+          <span>
+            <strong>AhnLab ASEC. Supply chain attack via official SoftwareOK website – 26/11/2026.</strong>
+            <small>asec.ahnlab.com</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://newsroom.collegeboard.org/securityupdate" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">19</span>
+          <span>
+            <strong>College Board. Security Incident Updates – 27 a 29/11/2026.</strong>
+            <small>newsroom.collegeboard.org</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://www.reuters.com/world/us-fincen-takes-some-systems-offline-after-cyber-incident-official-says-2026-11-25/" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">27</span>
+          <span>
+            <strong>Reuters. FinCEN takes systems offline after cyber incident – 25/11/2026.</strong>
+            <small>www.reuters.com</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://www.reuters.com/world/indias-election-body-website-flaw-exposing-voter-data-fixed-after-reuters-2026-11-27/" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">28</span>
+          <span>
+            <strong>Reuters. India election portal flaw exposed voter data – 27/11/2026.</strong>
+            <small>www.reuters.com</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://www.reuters.com/legal/litigation/uk-pensions-department-hit-by-cyber-incident-2026-11-27/" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">29</span>
+          <span>
+            <strong>Reuters. UK pensions department hit by cyber incident – 27/11/2026.</strong>
+            <small>www.reuters.com</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+    <section id="ia">
+      <div class="section-head">
+        <h2>IA, agentes e resposta a incidentes</h2>
+        <span class="count">3 fontes</span>
+      </div>
+      <p class="section-note">Automação ofensiva, processamento de prompts e capacidade de mobilização de equipes.</p>
+      <div class="source-list">
+        <a class="source" href="https://www.reuters.com/legal/litigation/ai-agents-used-five-cyber-attacks-switzerland-government-says-2026-11-26/" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">20</span>
+          <span>
+            <strong>Reuters. AI agents used in five cyber attacks in Switzerland – 26/11/2026.</strong>
+            <small>www.reuters.com</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://www.reuters.com/world/data-chinese-ai-firm-minimax-accessed-by-unidentified-parties-researcher-says-2026-11-26/" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">21</span>
+          <span>
+            <strong>Reuters. Data from MiniMax accessed after prompts – 26/11/2026.</strong>
+            <small>www.reuters.com</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://www.reuters.com/world/overwhelmed-cyber-firms-turn-away-hack-victims-ai-powered-attacks-surge-2026-11-30/" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">22</span>
+          <span>
+            <strong>Reuters. Overwhelmed cyber firms turn away hack victims – 30/11/2026.</strong>
+            <small>www.reuters.com</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+    <section id="mercado">
+      <div class="section-head">
+        <h2>Mercado, soberania e datacenters</h2>
+        <span class="count">3 fontes</span>
+      </div>
+      <p class="section-note">Repatriação de dados, projeções de investimento e infraestrutura financeira.</p>
+      <div class="source-list">
+        <a class="source" href="https://www.reuters.com/legal/litigation/european-asian-banks-boost-spending-data-repatriation-loosen-dependence-us-2026-11-30/" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">23</span>
+          <span>
+            <strong>Reuters. Banks boost spending on data repatriation – 30/11/2026.</strong>
+            <small>www.reuters.com</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://portal.fgv.br/noticias/estudo-da-fgv-aponta-que-data-centers-com-ia-geram-mais-de-12-mil-empregos-e-mobilizam-25-bilhoes" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">24</span>
+          <span>
+            <strong>Fundação Getulio Vargas. Datacenters com IA: empregos e investimento – 27/11/2026.</strong>
+            <small>portal.fgv.br</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://www.boj.or.jp/en/about/press/koen_2026/ko261127a.htm" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">25</span>
+          <span>
+            <strong>Bank of Japan. Digital Money and Payments: Transitioning Toward a New Paradigm – 27/11/2026.</strong>
+            <small>www.boj.or.jp</small>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+    <section id="nota">
+      <h2>Nota editorial</h2>
+      <div class="notice" style="margin-top:20px">
+        <p>As 30 referências preservam os destinos e os códigos da seção de fontes do PDF semanal, com corte em 30/11/2026 às 17h30 de Brasília. As 34 anotações clicáveis do arquivo incluem repetições por quebra de linha e resultam em 30 URLs distintas.</p>
+        <p>O dossiê da Microsoft acompanha as mudanças anunciadas após o incidente de 12 e 13/11. A referência 09 aponta para uma cópia do relatório da Microsoft hospedada por terceiro. Estimativas, anúncios e hipóteses de investigação devem ser lidos com as qualificações do relatório.</p>
+        <p>Os links foram conferidos com o PDF. Alguns destinos, incluindo a atualização da APS e a matéria da Reuters sobre Code Red, não puderam ser revalidados pela ferramenta de consulta nesta preparação. Boletins e páginas de status podem receber atualizações.</p>
+      </div>
+      <nav class="episode-nav" aria-label="Navegação entre episódios">
+        <a href="../ep14/">← Fontes do Episódio 14</a>
+        <a href="../../">Todos os episódios →</a>
+      </nav>
+    </section>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 RADAR CYBERSEC</span>
+    <a class="back" href="../../">radar-cybersec / início</a>
+  </div>
+</footer>
+</body>
+</html>
