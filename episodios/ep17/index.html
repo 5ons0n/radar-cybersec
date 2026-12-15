@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050914">
+  <meta name="description" content="Fontes do Episódio 17 do RADAR CYBERSEC. Curadoria de 8 a 14 de dezembro de 2026.">
+  <title>Episódio 17 — Fontes | RADAR CYBERSEC</title>
+  <style>
+    :root { color-scheme:dark; --bg:#050914; --panel:#09152a; --panel2:#0b1c37; --line:rgba(80,190,255,.22); --line-strong:rgba(84,241,255,.48); --text:#e8f4ff; --muted:#91a9bf; --blue:#21b8ff; --cyan:#54f1ff; --violet:#8878ff; --max:1060px; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; min-height:100vh; color:var(--text); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:radial-gradient(circle at 80% 0,rgba(33,184,255,.15),transparent 30rem),radial-gradient(circle at 0 60%,rgba(136,120,255,.09),transparent 34rem),var(--bg); }
+    body::before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.15; background-image:linear-gradient(rgba(84,241,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(84,241,255,.07) 1px,transparent 1px); background-size:42px 42px; mask-image:linear-gradient(to bottom,black,transparent 75%); }
+    a { color:inherit; }
+    a:focus-visible { outline:2px solid var(--cyan); outline-offset:4px; }
+    .wrap { width:min(calc(100% - 40px),var(--max)); margin-inline:auto; }
+    .nav { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:20px; border-bottom:1px solid var(--line); }
+    .brand { display:inline-flex; align-items:center; gap:11px; text-decoration:none; font-weight:850; letter-spacing:.08em; }
+    .brand-mark { width:32px; height:32px; border:1px solid var(--cyan); border-radius:50%; position:relative; box-shadow:0 0 22px rgba(84,241,255,.25); }
+    .brand-mark::before { content:""; position:absolute; inset:7px; border:1px solid rgba(84,241,255,.5); border-radius:50%; }
+    .nav-actions { display:flex; align-items:center; gap:18px; }
+    .back { color:var(--muted); text-decoration:none; font-size:.92rem; }
+    .back:hover,.back:focus-visible { color:var(--cyan); }
+    .hero { padding:88px 0 66px; border-bottom:1px solid var(--line); }
+    .kicker { display:inline-flex; align-items:center; gap:10px; color:var(--cyan); font-size:.78rem; font-weight:850; letter-spacing:.15em; text-transform:uppercase; }
+    .kicker::before { content:""; width:28px; height:1px; background:currentColor; box-shadow:0 0 8px currentColor; }
+    h1 { max-width:920px; margin:18px 0 22px; font-size:clamp(2.7rem,7vw,5.7rem); line-height:.98; letter-spacing:-.06em; }
+    .intro { max-width:820px; margin:0; color:#aec4d7; font-size:clamp(1.04rem,2vw,1.2rem); line-height:1.74; }
+    .hero-meta { display:flex; flex-wrap:wrap; gap:9px; margin-top:28px; }
+    .chip { padding:7px 11px; border:1px solid var(--line); border-radius:999px; color:#b3cde0; background:rgba(33,184,255,.05); font-size:.79rem; }
+    .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); max-width:690px; margin-top:30px; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:rgba(7,17,34,.62); }
+    .stat { padding:16px 18px; border-right:1px solid var(--line); }
+    .stat:last-child { border-right:0; }
+    .stat strong { display:block; color:var(--cyan); font-size:1.35rem; line-height:1; }
+    .stat span { display:block; margin-top:6px; color:var(--muted); font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; }
+    .layout { display:grid; grid-template-columns:230px minmax(0,1fr); gap:54px; padding:70px 0 92px; }
+    .toc { position:sticky; top:24px; align-self:start; padding:19px; border:1px solid var(--line); border-radius:14px; background:rgba(7,17,34,.82); backdrop-filter:blur(10px); }
+    .toc b { display:block; margin-bottom:11px; color:var(--cyan); font-size:.74rem; letter-spacing:.13em; text-transform:uppercase; }
+    .toc a { display:flex; justify-content:space-between; gap:10px; padding:9px 0; color:var(--muted); text-decoration:none; font-size:.9rem; border-bottom:1px solid rgba(80,190,255,.1); }
+    .toc a:last-child { border-bottom:0; }
+    .toc a:hover,.toc a:focus-visible { color:var(--cyan); }
+    .toc small { color:#66839a; font-size:.75rem; }
+    .content section { scroll-margin-top:24px; margin-bottom:54px; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:18px; margin-bottom:16px; }
+    h2 { margin:0; font-size:clamp(1.6rem,3vw,2.3rem); letter-spacing:-.035em; }
+    .count { flex:0 0 auto; color:var(--cyan); font-size:.72rem; font-weight:800; letter-spacing:.11em; text-transform:uppercase; }
+    .section-note { margin:0 0 20px; color:var(--muted); line-height:1.62; }
+    .source-list { display:grid; gap:12px; }
+    .source { position:relative; display:grid; grid-template-columns:46px 1fr auto; gap:16px; align-items:center; padding:19px; border:1px solid var(--line); border-radius:14px; text-decoration:none; background:linear-gradient(135deg,rgba(11,28,55,.9),rgba(7,16,32,.75)); transition:transform .18s ease,border-color .18s ease,background .18s ease; }
+    .source:hover,.source:focus-visible { transform:translateY(-2px); border-color:var(--line-strong); background:linear-gradient(135deg,rgba(13,38,71,.96),rgba(7,19,38,.9)); outline:none; }
+    .source-num { display:grid; place-items:center; width:42px; height:42px; border:1px solid rgba(84,241,255,.26); border-radius:11px; color:var(--cyan); font-size:.78rem; font-weight:850; background:rgba(33,184,255,.06); }
+    .source strong { display:block; margin-bottom:5px; line-height:1.35; }
+    .source small { color:var(--muted); line-height:1.45; }
+    .arrow { color:var(--cyan); font-size:1.2rem; }
+    .notice { padding:20px; border-left:3px solid var(--cyan); border-radius:0 12px 12px 0; background:rgba(33,184,255,.07); color:#b6cadb; line-height:1.65; }
+    .notice strong { color:var(--text); }
+    .tags { display:flex; flex-wrap:wrap; gap:9px; }
+    .tag { padding:7px 11px; border:1px solid var(--line); border-radius:8px; color:#a9c5d9; background:rgba(84,241,255,.035); font-size:.8rem; }
+    .episode-nav { display:flex; justify-content:space-between; gap:16px; margin-top:34px; }
+    .episode-nav a { padding:12px 15px; border:1px solid var(--line); border-radius:10px; color:#b6ccdc; text-decoration:none; background:rgba(9,21,42,.7); }
+    .episode-nav a:hover,.episode-nav a:focus-visible { color:var(--cyan); border-color:var(--line-strong); }
+    footer { padding:32px 0 44px; border-top:1px solid var(--line); color:var(--muted); }
+    .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.source{transition:none}}
+    @media(max-width:780px){.layout{grid-template-columns:1fr;gap:30px}.toc{position:static;display:grid;grid-template-columns:repeat(2,1fr);gap:0 18px}.toc b{grid-column:1/-1}.hero{padding:65px 0 50px}.source{grid-template-columns:42px 1fr}.arrow{display:none}.nav-actions a:first-child{display:none}}
+    @media(max-width:520px){.wrap{width:min(calc(100% - 28px),var(--max))}.brand{font-size:.84rem}.back{font-size:.82rem}.hero{padding-top:52px}.layout{padding-top:48px}.toc{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border-bottom:0}.source{padding:16px;gap:12px}.source small{font-size:.76rem}.section-head{display:block}.count{display:block;margin-top:8px}.episode-nav{flex-direction:column}.footer-inner{display:block}}
+  </style>
+</head>
+<body>
+<header class="wrap nav">
+  <a class="brand" href="../../" aria-label="RADAR CYBERSEC — início">
+    <span class="brand-mark" aria-hidden="true"></span>RADAR CYBERSEC
+  </a>
+  <div class="nav-actions">
+    <a class="back" href="../ep16/">← Episódio 16</a>
+    <a class="back" href="../../">Voltar à home</a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="kicker">Episódio 17 · Fontes</div>
+      <h1>Além do patch: resiliência e falhas invisíveis</h1>
+      <p class="intro">Referências do relatório semanal de <strong>8 a 14 de dezembro de 2026</strong>. IIS e Exchange, investigação pós-patch, recuperação do Porto de Santos, Nuvem Brasileira e limites de energia dos datacenters.</p>
+      <div class="hero-meta">
+        <span class="chip">Brasil</span><span class="chip">Resiliência</span><span class="chip">APIs</span><span class="chip">Cloud</span><span class="chip">IA</span>
+      </div>
+      <div class="stats" aria-label="Resumo da curadoria">
+        <div class="stat"><strong>24</strong><span>referências do relatório</span></div>
+        <div class="stat"><strong>5 eixos</strong><span>curadoria consolidada</span></div>
+        <div class="stat"><strong>7 dias</strong><span>8–14 de dezembro</span></div>
+      </div>
+      <div class="episode-nav">
+        <a href="https://open.spotify.com/show/3WSlHMgby0l0RoaxMZhR7s" target="_blank" rel="noopener noreferrer">Programa no Spotify ↗</a>
+        <a href="https://whatsapp.com/channel/0029Vb8OzVZG3R3pOEjoi741" target="_blank" rel="noopener noreferrer">Notícias diárias no WhatsApp ↗</a>
+      </div>
+    </div>
+  </section>
+  <div class="wrap layout">
+    <aside class="toc" aria-label="Índice das fontes">
+      <b>Neste radar</b>
+      <a href="#patch"><span>Microsoft IIS e Exchange</span><small>5</small></a>
+      <a href="#brasil"><span>Continuidade no Brasil</span><small>4</small></a>
+      <a href="#saude"><span>Dados de saúde</span><small>3</small></a>
+      <a href="#cloud"><span>Cloud e fornecedores</span><small>4</small></a>
+      <a href="#energia"><span>Nuvem, IA e energia</span><small>8</small></a>
+      <a href="#nota"><span>Nota editorial</span></a>
+    </aside>
+    <div class="content">
+    <section id="patch">
+      <div class="section-head"><h2>Microsoft IIS e Exchange</h2><span class="count">5 fontes</span></div>
+      <p class="section-note">O que os boletins cobrem e por que investigar a atividade anterior à correção.</p>
+      <div class="source-list">
+        <a class="source" href="https://www.reuters.com/legal/government/us-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14/" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">01</span>
+          <span><strong>Microsoft IIS e órgãos dos EUA — Reuters, 14/12/2026</strong><small>www.reuters.com</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://support.microsoft.com/en-us/servicing/os/windows-server/2026/12/kb5143584-windows-server-2022-security-update" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">02</span>
+          <span><strong>Windows Server 2022 — atualização de segurança da Microsoft</strong><small>support.microsoft.com</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">03</span>
+          <span><strong>CVE-2026-105519 — Microsoft Security Response Center</strong><small>msrc.microsoft.com</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://msrc.microsoft.com/update-guide/en-US/advisory/CVE-2026-145693" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">04</span>
+          <span><strong>Exchange Server CVE-2026-145693 — Microsoft Security Response Center</strong><small>msrc.microsoft.com</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">05</span>
+          <span><strong>Mitigação do Exchange Server — Microsoft Exchange Team</strong><small>techcommunity.microsoft.com</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+    <section id="brasil">
+      <div class="section-head"><h2>Continuidade no Brasil</h2><span class="count">4 fontes</span></div>
+      <p class="section-note">Recuperação no Porto de Santos e restabelecimento de serviços públicos no Pará e no Acre.</p>
+      <div class="source-list">
+        <a class="source" href="https://www.gov.br/gsi/pt-br/centrais-de-conteudo/noticias/2026/gsi-acompanha-recuperacao-dos-sistemas-do-porto-de-santos-e-apoia-criacao-de-isac-para-o-setor-portuario/" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">06</span>
+          <span><strong>Porto de Santos: recuperação e ISAC — GSI</strong><small>www.gov.br</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://c-level.folha.uol.com.br/infraestrutura/2026/12/empresas-calculam-perdas-superiores-a-r-100-milhoes-com-ataque-cibernetico-no-porto-de-santos.shtml" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">07</span>
+          <span><strong>Porto de Santos: perdas econômicas — Folha de S.Paulo</strong><small>c-level.folha.uol.com.br</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://agenciapara.com.br/nota/12134/nota-prodepa" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">08</span>
+          <span><strong>Prodepa — Governo do Pará</strong><small>agenciapara.com.br</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://portalacre.com.br/2026/12/nota-publica-sobre-restabelecimento-de-sistemas-da-sefaz/" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">09</span>
+          <span><strong>Sistemas da Sefaz no Acre — Portal Acre</strong><small>portalacre.com.br</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+    <section id="saude">
+      <div class="section-head"><h2>Dados de saúde</h2><span class="count">3 fontes</span></div>
+      <p class="section-note">Os casos Einstein e Monash IVF e a exposição de dados de pacientes.</p>
+      <div class="source-list">
+        <a class="source" href="https://www1.folha.uol.com.br/equilibrioesaude/2026/12/einstein-confirma-segundo-ataque-hacker-em-dois-meses-com-acesso-a-dados-de-pacientes.shtml" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">10</span>
+          <span><strong>Einstein e dados de pacientes — Folha de S.Paulo</strong><small>www1.folha.uol.com.br</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://monashivf.com/statement-from-monash-ivf/" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">11</span>
+          <span><strong>Monash IVF — comunicado oficial</strong><small>monashivf.com</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://announcements.asx.com.au/asxpdf/20261214/pdf/077sqk0hp66tct.pdf" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">12</span>
+          <span><strong>Monash IVF — atualização à ASX</strong><small>announcements.asx.com.au</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+    <section id="cloud">
+      <div class="section-head"><h2>Cloud e fornecedores</h2><span class="count">4 fontes</span></div>
+      <p class="section-note">Comunicados e cronologias de Latitude.sh e HCP Terraform.</p>
+      <div class="source-list">
+        <a class="source" href="https://status.latitude.sh/" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">13</span>
+          <span><strong>Latitude.sh — status operacional</strong><small>status.latitude.sh</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://announcements.asx.com.au/asxpdf/20261209/pdf/077n3ls9tdxg8n.pdf" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">14</span>
+          <span><strong>Megaport/Latitude.sh — comunicado à ASX</strong><small>announcements.asx.com.au</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844/1" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">15</span>
+          <span><strong>HCP Terraform — boletim HCSEC-2026-64</strong><small>discuss.hashicorp.com</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">16</span>
+          <span><strong>HCP Terraform — status do incidente</strong><small>status.hashicorp.com</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+    <section id="energia">
+      <div class="section-head"><h2>Nuvem, IA e energia</h2><span class="count">8 fontes</span></div>
+      <p class="section-note">Da Nuvem Brasileira à capacidade elétrica no Texas e à demanda por datacenters no Japão.</p>
+      <div class="source-list">
+        <a class="source" href="https://www.gov.br/gestao/pt-br/assuntos/noticias/2026/dezembro/ministra-esther-dweck-destaca-papel-do-estado-na-inovacao-e-no-desenvolvimento-da-industria-brasileira" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">17</span>
+          <span><strong>Nuvem Brasileira — MGI</strong><small>www.gov.br</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://agenciadenoticias.bndes.gov.br/noticia/Implementacao-da-Solucao-Nacional-de-Computacao-em-Nuvem-contara-com-apoio-tecnico-do-BNDES/" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">18</span>
+          <span><strong>Solução Nacional de Computação em Nuvem — BNDES</strong><small>agenciadenoticias.bndes.gov.br</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://www.reuters.com/legal/government/microsoft-renew-call-us-cloud-providers-vet-ai-customers-flag-misuse-2026-12-08/" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">19</span>
+          <span><strong>Verificação de clientes de IA em cloud — Reuters</strong><small>www.reuters.com</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://c-level.folha.uol.com.br/ia/2026/12/megaprojetos-de-data-center-enfrentam-resistencia-pelo-pais-diante-de-vacuo-sobre-licenciamento.shtml" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">20</span>
+          <span><strong>Datacenters e licenciamento no Brasil — Folha de S.Paulo</strong><small>c-level.folha.uol.com.br</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">21</span>
+          <span><strong>ERCOT: impacto de datacenters no Texas</strong><small>www.ercot.com</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://www.ercot.com/files/docs/2026/12/10/Batch_Zero_Verification_and_Audit_Report_2026-12-10-.pdf" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">22</span>
+          <span><strong>ERCOT: auditoria de elegibilidade — Batch Zero</strong><small>www.ercot.com</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://www.reuters.com/technology/japan-data-centre-demand-set-double-by-2030-amid-ai-boom-jll-says-2026-12-14/" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">23</span>
+          <span><strong>Datacenters no Japão — Reuters, 14/12/2026</strong><small>www.reuters.com</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="source" href="https://www.jll.com/en-jp/insights/japan-data-centre-market-opportunities" target="_blank" rel="noopener noreferrer">
+          <span class="source-num">24</span>
+          <span><strong>Mercado de datacenters no Japão — JLL</strong><small>www.jll.com</small></span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+    <section id="nota">
+      <h2>Nota editorial</h2>
+      <div class="notice" style="margin-top:20px">
+        <p>As 24 referências seguem a numeração das páginas 13 e 14 do relatório de 8 a 14 de dezembro de 2026. Boletins e páginas de status podem mudar após o fechamento da edição.</p>
+      </div>
+      <nav class="episode-nav" aria-label="Navegação entre episódios">
+        <a href="../ep16/">← Fontes do Episódio 16</a>
+        <a href="../../">Todos os episódios →</a>
+      </nav>
+    </section>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 RADAR CYBERSEC</span>
+    <a class="back" href="../../">radar-cybersec / início</a>
+  </div>
+</footer>
+</body>
+</html>
